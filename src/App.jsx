@@ -4,6 +4,8 @@ import './App.css'
 function App() {
   const [todos, setTodos] = useState([])
   const [input, setInput] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [theme, setTheme] = useState('light')
 
   // Load todos from localStorage on mount
   useEffect(() => {
@@ -17,6 +19,21 @@ function App() {
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos))
   }, [todos])
+
+  // Restore saved theme on first render
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme')
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      setTheme(savedTheme)
+    }
+  }, [])
+
+  // Apply theme to page and persist preference
+  useEffect(() => {
+    document.body.classList.remove('light-theme', 'dark-theme')
+    document.body.classList.add(theme === 'dark' ? 'dark-theme' : 'light-theme')
+    localStorage.setItem('theme', theme)
+  }, [theme])
 
   const addTodo = () => {
     if (input.trim() === '') return
@@ -49,10 +66,21 @@ function App() {
   }
 
   const completedCount = todos.filter(t => t.completed).length
+  const filteredTodos = todos.filter(todo =>
+    todo.text.toLowerCase().includes(searchQuery.toLowerCase())
+  )
 
   return (
     <div className="container">
-      <h1>📝 My Todos</h1>
+      <div className="header">
+        <h1>📝 My Todos</h1>
+        <button
+          className="theme-toggle"
+          onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        >
+          {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+        </button>
+      </div>
       
       <div className="input-container">
         <input
@@ -65,13 +93,26 @@ function App() {
         <button onClick={addTodo}>Add</button>
       </div>
 
+      <div className="search-container">
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search todos..."
+        />
+      </div>
+
       {todos.length === 0 ? (
         <div className="empty-state">
           No todos yet. Add one above! ✨
         </div>
+      ) : filteredTodos.length === 0 ? (
+        <div className="empty-state">
+          No matching todos found.
+        </div>
       ) : (
         <ul className="todo-list">
-          {todos.map(todo => (
+          {filteredTodos.map(todo => (
             <li key={todo.id} className={`todo-item ${todo.completed ? 'completed' : ''}`}>
               <input
                 type="checkbox"

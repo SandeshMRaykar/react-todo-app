@@ -1,3 +1,11 @@
+body.light-theme {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.dark-theme {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+}
+
 .container {
   background: white;
   border-radius: 20px;
@@ -5,17 +13,44 @@
   padding: 40px 30px;
 }
 
+body.dark-theme .container {
+  background: #111827;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
 h1 {
   color: #333;
-  margin-bottom: 30px;
-  text-align: center;
+  margin-bottom: 0;
   font-size: 2em;
+}
+
+body.dark-theme h1 {
+  color: #f3f4f6;
+}
+
+.theme-toggle {
+  padding: 10px 14px;
+  font-size: 14px;
+  width: auto;
+  white-space: nowrap;
 }
 
 .input-container {
   display: flex;
   gap: 10px;
-  margin-bottom: 30px;
+  margin-bottom: 16px;
+}
+
+.search-container {
+  margin-bottom: 24px;
 }
 
 input[type="text"] {
@@ -30,6 +65,20 @@ input[type="text"] {
 input[type="text"]:focus {
   outline: none;
   border-color: #667eea;
+}
+
+body.dark-theme input[type="text"] {
+  background: #1f2937;
+  color: #f9fafb;
+  border-color: #374151;
+}
+
+body.dark-theme input[type="text"]::placeholder {
+  color: #9ca3af;
+}
+
+body.dark-theme input[type="text"]:focus {
+  border-color: #93c5fd;
 }
 
 button {
@@ -73,6 +122,14 @@ button:active {
   transform: translateX(5px);
 }
 
+body.dark-theme .todo-item {
+  background: #1f2937;
+}
+
+body.dark-theme .todo-item:hover {
+  background: #374151;
+}
+
 .todo-item.completed {
   opacity: 0.6;
 }
@@ -95,6 +152,10 @@ input[type="checkbox"] {
   color: #333;
   font-size: 16px;
   word-break: break-word;
+}
+
+body.dark-theme .todo-text {
+  color: #f3f4f6;
 }
 
 .delete-btn {
@@ -120,6 +181,10 @@ input[type="checkbox"] {
   font-size: 18px;
 }
 
+body.dark-theme .empty-state {
+  color: #9ca3af;
+}
+
 .stats {
   display: flex;
   justify-content: space-between;
@@ -130,13 +195,24 @@ input[type="checkbox"] {
   margin-top: 20px;
 }
 
+body.dark-theme .stats {
+  color: #d1d5db;
+  border-top-color: #374151;
+}
+
 @media (max-width: 600px) {
   .container {
     padding: 30px 20px;
   }
 
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   h1 {
     font-size: 1.5em;
+    text-align: center;
   }
 
   .input-container {
