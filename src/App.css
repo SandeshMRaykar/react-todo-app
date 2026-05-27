@@ -5,11 +5,52 @@
   padding: 40px 30px;
 }
 
+.container.dark {
+  background: #1f2937;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
 h1 {
   color: #333;
   margin-bottom: 30px;
   text-align: center;
   font-size: 2em;
+}
+
+.container.dark h1 {
+  color: #f3f4f6;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.theme-toggle {
+  padding: 8px 12px;
+  background: #e2e8f0;
+  color: #1f2937;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.theme-toggle:hover {
+  background: #cbd5e1;
+}
+
+.container.dark .theme-toggle {
+  background: #374151;
+  color: #f3f4f6;
+}
+
+.container.dark .theme-toggle:hover {
+  background: #4b5563;
 }
 
 .input-container {
@@ -25,6 +66,34 @@ input[type="text"] {
   border-radius: 10px;
   font-size: 16px;
   transition: border-color 0.3s;
+}
+
+.search-container {
+  margin-bottom: 20px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.container.dark .search-input {
+  background: #111827;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+
+.container.dark .search-input:focus {
+  border-color: #667eea;
 }
 
 input[type="text"]:focus {
@@ -68,6 +137,10 @@ button:active {
   transition: all 0.3s;
 }
 
+.container.dark .todo-item {
+  background: #111827;
+}
+
 .todo-item:hover {
   background: #e9ecef;
   transform: translateX(5px);
@@ -97,6 +170,10 @@ input[type="checkbox"] {
   word-break: break-word;
 }
 
+.container.dark .todo-text {
+  color: #e5e7eb;
+}
+
 .delete-btn {
   padding: 8px 15px;
   background: #ff6b6b;
@@ -120,6 +197,10 @@ input[type="checkbox"] {
   font-size: 18px;
 }
 
+.container.dark .empty-state {
+  color: #9ca3af;
+}
+
 .stats {
   display: flex;
   justify-content: space-between;
@@ -128,6 +209,11 @@ input[type="checkbox"] {
   font-size: 14px;
   border-top: 1px solid #e0e0e0;
   margin-top: 20px;
+}
+
+.container.dark .stats {
+  color: #cbd5e1;
+  border-top-color: #374151;
 }
 
 @media (max-width: 600px) {
