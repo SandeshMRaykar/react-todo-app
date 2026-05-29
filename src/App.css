@@ -3,6 +3,18 @@
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   padding: 40px 30px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  margin-bottom: 0;
 }
 
 h1 {
@@ -12,10 +24,27 @@ h1 {
   font-size: 2em;
 }
 
+.theme-toggle {
+  padding: 8px 16px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: #5568d3;
+}
+
 .input-container {
   display: flex;
   gap: 10px;
-  margin-bottom: 30px;
+  margin-bottom: 16px;
 }
 
 input[type="text"] {
@@ -28,6 +57,23 @@ input[type="text"] {
 }
 
 input[type="text"]:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 15px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+  flex: unset;
+}
+
+.search-input:focus {
   outline: none;
   border-color: #667eea;
 }
@@ -130,6 +176,59 @@ input[type="checkbox"] {
   margin-top: 20px;
 }
 
+/* ── Dark mode ── */
+.container.dark {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.container.dark h1 {
+  color: #cdd6f4;
+}
+
+.container.dark input[type="text"],
+.container.dark .search-input {
+  background: #313244;
+  border-color: #45475a;
+  color: #cdd6f4;
+}
+
+.container.dark input[type="text"]::placeholder,
+.container.dark .search-input::placeholder {
+  color: #6c7086;
+}
+
+.container.dark input[type="text"]:focus,
+.container.dark .search-input:focus {
+  border-color: #89b4fa;
+}
+
+.container.dark .todo-item {
+  background: #313244;
+}
+
+.container.dark .todo-item:hover {
+  background: #45475a;
+}
+
+.container.dark .todo-text {
+  color: #cdd6f4;
+}
+
+.container.dark .todo-item.completed .todo-text {
+  color: #6c7086;
+}
+
+.container.dark .empty-state {
+  color: #6c7086;
+}
+
+.container.dark .stats {
+  color: #6c7086;
+  border-top-color: #45475a;
+}
+
 @media (max-width: 600px) {
   .container {
     padding: 30px 20px;
@@ -145,5 +244,9 @@ input[type="checkbox"] {
 
   button {
     width: 100%;
+  }
+
+  .theme-toggle {
+    width: auto;
   }
 }
